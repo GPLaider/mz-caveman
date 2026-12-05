@@ -7,7 +7,8 @@
    - `plain` — normal prose, no slang
    - `caveman` — pure collapse, no MZ stamps
    - `mz` — collapse + one 피식 verdict
-   - `mzu` — max MZ spam
+   - `mzu` — ultra short + funny (memes replace long sentences)
+   - `mze` — extreme MZ slang spam (humor density first; higher token cost allowed)
 3. Agents return JSON variants.
 4. Parent writes:
    - `sessions/{mode}.json` — raw agent payload + `subagent_id`
