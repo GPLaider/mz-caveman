@@ -8,7 +8,7 @@ Caveman = short. MZ = short **and** 피식.
 | **default** | `/mz` | `$mz` | 붕괴 + 판정 1줄 |
 | **ultra** | **`/mzu`** | **`$mzu`** | **쇼츠+웃김** (밈이 긴 문장 *대체*) |
 | **extreme** | **`/mze`** | **`$mze`** | **극단 난사** (웃김 밀도 1순위, 토큰↑ OK) |
-| **off** | `stop mz` | same | 일반 문장 |
+| **off** | `stop mz` / `mz off` / `normal mode` | same | 일반 문장 |
 
 ```text
 # mzu — short + funny
@@ -22,7 +22,7 @@ Caveman = short. MZ = short **and** 피식.
 
 Inspired by [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman).
 
-### Codex slash
+### Windows (PowerShell) — Codex slash
 
 Codex skill = **`$name`**. `/mzu` `/mze` slash → Unrecognized = 정상.
 
@@ -39,8 +39,8 @@ Live texts remapped:
 | Mode | Source |
 |------|--------|
 | plain / caveman / mz | 4-way subagent run (`sessions/*.json`) |
-| **mzu** | short+funny arm (`fork/mzu-short`, agent `019f6f14-8c14-…`) |
-| **mze** | freeze extreme (`sessions/freeze-ultra-…/mzu.json`, agent `019f6f01-fba6-…`) |
+| **mzu** | short+funny arm (`benchmarks/sessions/fork/mzu-short`, agent `019f6f14-8c14-…`) |
+| **mze** | freeze extreme (`benchmarks/sessions/freeze-ultra-…/mzu.json`, agent `019f6f01-fba6-…`) |
 
 Full table: [`benchmarks/results/LATEST.md`](./benchmarks/results/LATEST.md) · re-run: `python benchmarks/run.py`
 
@@ -72,7 +72,28 @@ Full table: [`benchmarks/results/LATEST.md`](./benchmarks/results/LATEST.md) · 
 
 ## Quick install
 
-### Grok
+### macOS / Linux (Bash)
+
+```bash
+git clone https://github.com/GPLaider/mz-caveman.git
+# Grok (~/.grok/skills) or generic agent skills (~/.agents/skills)
+for n in mz-caveman mz mzu mze; do
+  mkdir -p "$HOME/.grok/skills/$n"
+  cp "mz-caveman/skills/$n/SKILL.md" "$HOME/.grok/skills/$n/SKILL.md"
+done
+
+# Codex (~/.codex/skills)
+for n in mz-caveman mz mzu mze; do
+  mkdir -p "$HOME/.codex/skills/$n/agents"
+  cp "mz-caveman/skills/$n/SKILL.md" "$HOME/.codex/skills/$n/SKILL.md"
+done
+cp mz-caveman/agents/openai.yaml "$HOME/.codex/skills/mz-caveman/agents/openai.yaml"
+for n in mz mzu mze; do
+  cp "mz-caveman/skills/$n/agents/openai.yaml" "$HOME/.codex/skills/$n/agents/openai.yaml"
+done
+```
+
+### Windows (PowerShell) — Grok
 
 ```powershell
 git clone https://github.com/GPLaider/mz-caveman.git
@@ -82,7 +103,7 @@ foreach ($n in @("mz-caveman","mz","mzu","mze")) {
 }
 ```
 
-### Codex
+### Windows (PowerShell) — Codex
 
 ```powershell
 git clone https://github.com/GPLaider/mz-caveman.git
@@ -118,6 +139,10 @@ agents/openai.yaml
 benchmarks/variants/*/{plain,caveman,mz,mzu,mze}.txt
 benchmarks/sessions/          # live dumps + freeze extreme
 ```
+
+## Related
+
+- [GPLaider/K-veman](https://github.com/GPLaider/K-veman) — Standard Korean token-saving skill without MZ slang.
 
 ## License
 

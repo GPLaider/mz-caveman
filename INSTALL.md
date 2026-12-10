@@ -9,11 +9,41 @@ Official: [GPLaider/mz-caveman](https://github.com/GPLaider/mz-caveman)
 | `/mz` `$mz` | default |
 | `/mzu` `$mzu` | ultra short+funny |
 | `/mze` `$mze` | extreme spam |
-| `stop mz` | off |
+| `stop mz` / `mz off` / `normal mode` | off |
 
 Codex: use **`$name`**, not slash.
 
-## Grok (user-global)
+## macOS / Linux (Bash — user-global)
+
+```bash
+REPO="https://raw.githubusercontent.com/GPLaider/mz-caveman/main"
+
+# Grok
+for n in mz-caveman mz mzu mze; do
+  mkdir -p "$HOME/.grok/skills/$n"
+  curl -fsSL "$REPO/skills/$n/SKILL.md" -o "$HOME/.grok/skills/$n/SKILL.md"
+done
+
+# Codex
+for n in mz-caveman mz mzu mze; do
+  mkdir -p "$HOME/.codex/skills/$n/agents"
+  curl -fsSL "$REPO/skills/$n/SKILL.md" -o "$HOME/.codex/skills/$n/SKILL.md"
+done
+curl -fsSL "$REPO/agents/openai.yaml" -o "$HOME/.codex/skills/mz-caveman/agents/openai.yaml"
+for n in mz mzu mze; do
+  curl -fsSL "$REPO/skills/$n/agents/openai.yaml" -o "$HOME/.codex/skills/$n/agents/openai.yaml"
+done
+```
+
+### Uninstall (macOS / Linux)
+
+```bash
+for n in mz-caveman mz mzu mze; do
+  rm -rf "$HOME/.grok/skills/$n" "$HOME/.codex/skills/$n"
+done
+```
+
+## Windows (PowerShell) — Grok (user-global)
 
 ```powershell
 $repo = "https://raw.githubusercontent.com/GPLaider/mz-caveman/main"
@@ -24,7 +54,7 @@ foreach ($n in @("mz-caveman","mz","mzu","mze")) {
 }
 ```
 
-## Codex (user-global)
+## Windows (PowerShell) — Codex (user-global)
 
 ```powershell
 $repo = "https://raw.githubusercontent.com/GPLaider/mz-caveman/main"
@@ -39,7 +69,7 @@ foreach ($n in @("mz","mzu","mze")) {
 }
 ```
 
-## Uninstall
+## Uninstall (Windows PowerShell)
 
 ```powershell
 foreach ($n in @("mz-caveman","mz","mzu","mze")) {
